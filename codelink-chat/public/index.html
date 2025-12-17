@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head><title>CodeLink Chat</title></head>
+<body>
+<h2>CodeLink Chat</h2>
+<input id='m'/><button onclick='send()'>Send</button>
+<ul id='c'></ul>
+<script src='/socket.io/socket.io.js'></script>
+<script>
+const s=io();
+function send(){
+  s.emit('msg', m.value);
+  m.value='';
+}
+s.on('msg', t=>{
+  const li=document.createElement('li');
+  li.innerText=t;
+  c.appendChild(li);
+});
+</script>
+</body>
+</html>
